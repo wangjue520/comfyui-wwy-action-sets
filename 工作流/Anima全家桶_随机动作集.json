@@ -1,0 +1,7374 @@
+{
+ "id": "wwy-anima-full-v2-actions",
+ "revision": 0,
+ "last_node_id": 103,
+ "last_link_id": 169,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Fast Groups Bypasser (rgthree)",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    380,
+    470
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "OPT_CONNECTION",
+     "type": "*",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "title": "功能开关",
+   "properties": {
+    "matchColors": "",
+    "matchTitle": "【可选】",
+    "showNav": true,
+    "showAllGraphs": true,
+    "sort": "custom alphabet",
+    "customSortAlphabet": "【可选】随机动作集,【可选】加速,【可选】放大1,【可选】放大2,【可选】分块放大,【可选】修脸,【可选】修手,【可选】ai 优化,【可选】反推 ①,【可选】反推 ②,【可选】反推 ③,【可选】controlnet,【可选】cn 反相,【可选】局部重绘,【可选】krea2",
+    "toggleRestriction": "default"
+   }
+  },
+  {
+   "id": 2,
+   "type": "Note",
+   "pos": [
+    0,
+    510
+   ],
+   "size": [
+    380,
+    500
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "先看这里",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【Anima 全家桶 · 先看这里】\n\n① 选模型、挂 LoRA → ② 写提示词（可以直接写中文）→ ③ 尺寸、种子 → 点「运行」→ ⑥ 看结果。\n每次要碰的东西都在最上面这一行。\n\n● 上面的「功能开关」：点一下开 / 关一个功能。关掉的整组会被跳过，图原样往下传。\n● 想快点挑图：把放大、修脸、修手都关掉，一张十几秒。挑到满意的，点「种子」里的 ♻️ 用回这张的种子，\n  再把放大、修脸、修手打开跑一遍。\n● 嫌慢就打开「加速」：步数和 CFG 自动换成加速用的，整条流水线都快好几倍。开 / 关加速，同一个种子出的图不一样。\n● 开关右边的小箭头：点一下跳到那一组。按数字键 1 回到最上面这一行。\n● 要动手的可选功能（反推、ControlNet、局部重绘、Krea2、AI 优化），用法写在那一组的黄色说明里。\n● 提示缺模型、缺节点：用 WWY 启动器启动的话，点启动器右边的「诊断」，能一键下载、安装。\n  需要的插件和模型清单在画布最下面的「插件和模型清单」。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 3,
+   "type": "Bookmark (rgthree)",
+   "pos": [
+    -140,
+    -150
+   ],
+   "size": [
+    380,
+    62
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🔖 按数字键 1 回到这一行",
+   "properties": {
+    "cnr_id": "rgthree-comfy"
+   },
+   "widgets_values": [
+    "1",
+    0.52
+   ]
+  },
+  {
+   "id": 4,
+   "type": "UNETLoader",
+   "pos": [
+    440,
+    0
+   ],
+   "size": [
+    340,
+    82
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "UNet名称",
+     "name": "unet_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "unet_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "数据类型",
+     "name": "weight_dtype",
+     "type": "COMBO",
+     "widget": {
+      "name": "weight_dtype"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "模型",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "anima-aesthetic-v1.1.safetensors",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-aesthetic-v1.1.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "anima-aesthetic-v1.1.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "CLIPLoader",
+   "pos": [
+    440,
+    120
+   ],
+   "size": [
+    340,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "CLIP名称",
+     "name": "clip_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "clip_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "类型",
+     "name": "type",
+     "type": "COMBO",
+     "widget": {
+      "name": "type"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "设备",
+     "name": "device",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "device"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen_3_06b_base.safetensors",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen_3_06b_base.safetensors",
+    "stable_diffusion",
+    "default"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "VAELoader",
+   "pos": [
+    440,
+    260
+   ],
+   "size": [
+    340,
+    58
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "vae名称",
+     "name": "vae_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "vae_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      13,
+      47,
+      67,
+      69,
+      80,
+      83,
+      92,
+      95,
+      115,
+      140
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "qwen_image_vae.safetensors",
+      "url": "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    440,
+    360
+   ],
+   "size": [
+    340,
+    300
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    },
+    {
+     "dir": 3,
+     "name": "clip",
+     "type": "CLIP",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "name": "MODEL",
+     "shape": 3,
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      159
+     ]
+    },
+    {
+     "dir": 4,
+     "name": "CLIP",
+     "shape": 3,
+     "type": "CLIP",
+     "slot_index": 1,
+     "links": [
+      163
+     ]
+    }
+   ],
+   "title": "LoRA 堆（点 + Add Lora，想挂几个挂几个）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ]
+  },
+  {
+   "id": 8,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    440,
+    776
+   ],
+   "size": [
+    340,
+    82
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "models": [
+     {
+      "name": "anima-turbo-lora-v0.2.safetensors",
+      "url": "https://huggingface.co/circlestone-labs/Anima-Official-LoRAs/resolve/main/anima-turbo-lora-v0.2.safetensors",
+      "directory": "loras"
+     }
+    ]
+   },
+   "widgets_values": [
+    "anima-turbo-lora-v0.2.safetensors",
+    1.0
+   ],
+   "title": "加速 LoRA（官方 Anima Turbo）"
+  },
+  {
+   "id": 9,
+   "type": "KSampler Config (rgthree)",
+   "pos": [
+    440,
+    900
+   ],
+   "size": [
+    300,
+    190
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STEPS",
+     "type": "INT",
+     "links": [
+      15
+     ]
+    },
+    {
+     "name": "REFINER_STEP",
+     "type": "INT",
+     "links": [
+      27
+     ]
+    },
+    {
+     "name": "CFG",
+     "type": "FLOAT",
+     "links": [
+      18
+     ]
+    },
+    {
+     "name": "SAMPLER",
+     "type": "COMBO",
+     "links": [
+      21
+     ]
+    },
+    {
+     "name": "SCHEDULER",
+     "type": "COMBO",
+     "links": [
+      24
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler Config (rgthree)",
+    "cnr_id": "rgthree-comfy"
+   },
+   "widgets_values": [
+    10,
+    8,
+    1.0,
+    "euler",
+    "simple"
+   ],
+   "title": "加速参数（开加速时用这里的）"
+  },
+  {
+   "id": 10,
+   "type": "ZhPromptTranslate",
+   "pos": [
+    840,
+    0
+   ],
+   "size": [
+    500,
+    300
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "英文提示词",
+     "type": "STRING",
+     "links": [
+      164
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ZhPromptTranslate"
+   },
+   "widgets_values": [
+    "masterpiece, best quality, score_8, score_7, highres, absurdres, year 2025, newest, safe,",
+    "跟随设置"
+   ],
+   "title": "正面提示词（质量词、画风；角色和动作由「随机动作集」加）"
+  },
+  {
+   "id": 11,
+   "type": "CLIPTextEncode",
+   "pos": [
+    840,
+    340
+   ],
+   "size": [
+    500,
+    160
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 161
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      9,
+      105,
+      110,
+      114,
+      142
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "low quality, worst quality, normal quality, text, signature, jpeg artifacts, bad anatomy, old, early, copyright name, watermark, artist name,"
+   ],
+   "title": "负面提示词（一般不用改）"
+  },
+  {
+   "id": 12,
+   "type": "PreviewAny",
+   "pos": [
+    840,
+    540
+   ],
+   "size": [
+    500,
+    300
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "最终提示词（实际送去画图的）"
+  },
+  {
+   "id": 13,
+   "type": "WWYPromptMerge",
+   "pos": [
+    1360,
+    0
+   ],
+   "size": [
+    280,
+    130
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "主提示词",
+     "type": "STRING",
+     "link": 167,
+     "shape": 7
+    },
+    {
+     "name": "标签",
+     "type": "STRING",
+     "link": 35,
+     "shape": 7
+    },
+    {
+     "name": "描述",
+     "type": "STRING",
+     "link": 39,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      29,
+      57
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WWYPromptMerge"
+   },
+   "widgets_values": [
+    true,
+    false
+   ],
+   "title": "合并提示词（+ 反推）"
+  },
+  {
+   "id": 14,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1360,
+    170
+   ],
+   "size": [
+    280,
+    100
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 160
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      8,
+      104,
+      109,
+      113,
+      141
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "正面提示词编码"
+  },
+  {
+   "id": 15,
+   "type": "EmptyLatentImage",
+   "pos": [
+    1720,
+    0
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "宽度",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "高度",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "批量大小",
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      65,
+      73
+     ]
+    }
+   ],
+   "title": "尺寸（竖 960×1408，横图把两个数对调）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "EmptyLatentImage"
+   },
+   "widgets_values": [
+    960,
+    1408,
+    1
+   ]
+  },
+  {
+   "id": 16,
+   "type": "Seed (rgthree)",
+   "pos": [
+    1720,
+    150
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SEED",
+     "type": "INT",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Seed (rgthree)",
+    "randomMax": 1125899906842624,
+    "randomMin": 0,
+    "cnr_id": "rgthree-comfy"
+   },
+   "widgets_values": [
+    -1,
+    "",
+    "",
+    ""
+   ],
+   "title": "种子（-1 = 每次随机）"
+  },
+  {
+   "id": 17,
+   "type": "KSampler",
+   "pos": [
+    1720,
+    330
+   ],
+   "size": [
+    300,
+    262
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 46
+    },
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 8
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 9
+    },
+    {
+     "localized_name": "Latent图像",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 10
+    },
+    {
+     "localized_name": "种子",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": 7
+    },
+    {
+     "localized_name": "步数",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 17
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 20
+    },
+    {
+     "localized_name": "采样器名称",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": 23
+    },
+    {
+     "localized_name": "调度器",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": 26
+    },
+    {
+     "localized_name": "降噪",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "title": "基础采样",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "fixed",
+    24,
+    4.5,
+    "er_sde",
+    "normal",
+    1
+   ]
+  },
+  {
+   "id": 18,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    1720,
+    640
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "LATENT",
+     "link": 53
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "LATENT",
+     "link": 72
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "LATENT",
+     "link": 73
+    },
+    {
+     "dir": 3,
+     "name": "any_04",
+     "type": "LATENT",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_05",
+     "type": "LATENT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "LATENT",
+     "name": "*",
+     "type": "LATENT",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "title": "Latent（局部重绘 > Krea2 > 空 Latent）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 19,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    1720,
+    790
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "FLOAT",
+     "link": 54
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "FLOAT",
+     "link": 74
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "FLOAT",
+     "link": 75
+    },
+    {
+     "dir": 3,
+     "name": "any_04",
+     "type": "FLOAT",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_05",
+     "type": "FLOAT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "FLOAT",
+     "name": "*",
+     "type": "FLOAT",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "降噪（局部重绘 > Krea2 > 1）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 20,
+   "type": "PreviewImage",
+   "pos": [
+    2060,
+    0
+   ],
+   "size": [
+    320,
+    440
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": [],
+   "title": "预览：底图"
+  },
+  {
+   "id": 21,
+   "type": "VAEDecode",
+   "pos": [
+    2060,
+    480
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 12
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      14,
+      49,
+      56,
+      71
+     ]
+    }
+   ],
+   "title": "底图解码",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 22,
+   "type": "FloatConstant",
+   "pos": [
+    2060,
+    570
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "FLOAT",
+     "links": [
+      75
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FloatConstant",
+    "cnr_id": "comfyui-kjnodes"
+   },
+   "widgets_values": [
+    1.0
+   ],
+   "title": "降噪（文生图 = 1，不用改）"
+  },
+  {
+   "id": 23,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    2060,
+    680
+   ],
+   "size": [
+    320,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "IMAGE",
+     "link": 55
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "IMAGE",
+     "link": 56
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_04",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_05",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "IMAGE",
+     "name": "*",
+     "type": "IMAGE",
+     "links": [
+      77,
+      84,
+      87,
+      100,
+      152
+     ]
+    }
+   ],
+   "title": "底图（开了局部重绘用贴回原图的）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 24,
+   "type": "KSampler Config (rgthree)",
+   "pos": [
+    2420,
+    0
+   ],
+   "size": [
+    300,
+    190
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STEPS",
+     "type": "INT",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "REFINER_STEP",
+     "type": "INT",
+     "links": [
+      28
+     ]
+    },
+    {
+     "name": "CFG",
+     "type": "FLOAT",
+     "links": [
+      19
+     ]
+    },
+    {
+     "name": "SAMPLER",
+     "type": "COMBO",
+     "links": [
+      22
+     ]
+    },
+    {
+     "name": "SCHEDULER",
+     "type": "COMBO",
+     "links": [
+      25
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler Config (rgthree)",
+    "cnr_id": "rgthree-comfy"
+   },
+   "widgets_values": [
+    24,
+    20,
+    4.5,
+    "er_sde",
+    "normal"
+   ],
+   "title": "平时参数（refiner_step = 放大 / 修复的步数）"
+  },
+  {
+   "id": 25,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    2420,
+    250
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "INT",
+     "link": 15
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "INT",
+     "link": 16
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "INT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "INT",
+     "name": "*",
+     "type": "INT",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "title": "步数（加速 > 平时）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 26,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    2420,
+    400
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "FLOAT",
+     "link": 18
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "FLOAT",
+     "link": 19
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "FLOAT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "FLOAT",
+     "name": "*",
+     "type": "FLOAT",
+     "links": [
+      20,
+      101,
+      106,
+      117,
+      145,
+      149
+     ]
+    }
+   ],
+   "title": "CFG（加速 > 平时，所有采样都用它）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 27,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    2420,
+    550
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "COMBO",
+     "link": 21
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "COMBO",
+     "link": 22
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "COMBO",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "COMBO",
+     "name": "*",
+     "type": "COMBO",
+     "links": [
+      23
+     ]
+    }
+   ],
+   "title": "采样器（加速 > 平时）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 28,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    2420,
+    700
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "COMBO",
+     "link": 24
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "COMBO",
+     "link": 25
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "COMBO",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "COMBO",
+     "name": "*",
+     "type": "COMBO",
+     "links": [
+      26
+     ]
+    }
+   ],
+   "title": "调度器（加速 > 平时）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 29,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    2420,
+    850
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "INT",
+     "link": 27
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "INT",
+     "link": 28
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "INT",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "INT",
+     "name": "*",
+     "type": "INT",
+     "links": [
+      102,
+      107,
+      146,
+      150
+     ]
+    }
+   ],
+   "title": "放大 / 修复步数（加速 > 平时）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 30,
+   "type": "WWYActionSave",
+   "pos": [
+    2780,
+    0
+   ],
+   "size": [
+    500,
+    860
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图片",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 151
+    },
+    {
+     "name": "动作集任务",
+     "type": "WWY_ACTION",
+     "link": 168,
+     "shape": 7
+    },
+    {
+     "name": "最终提示词",
+     "type": "STRING",
+     "link": 169,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "title": "保存图像（开了随机动作集就按 角色_动作集 分文件夹）",
+   "properties": {
+    "Node name for S&R": "WWYActionSave",
+    "aux_id": "wangjue520/comfyui-wwy-action-sets"
+   },
+   "widgets_values": [
+    "%year%-%month%-%day%/Anima全家桶"
+   ]
+  },
+  {
+   "id": 31,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    3300,
+    0
+   ],
+   "size": [
+    500,
+    860
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 152,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 153,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：底图 ↔ 最终（鼠标在图上左右划）"
+  },
+  {
+   "id": 32,
+   "type": "WWYPromptEnhance",
+   "pos": [
+    4260,
+    0
+   ],
+   "size": [
+    460,
+    450
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "link": 29
+    }
+   ],
+   "outputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      30,
+      31,
+      169
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WWYPromptEnhance"
+   },
+   "widgets_values": [
+    "Anima（标签 + 自然语言）",
+    "Qwen3-VL-8B（本地）",
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    "",
+    2048,
+    0.6,
+    1,
+    true
+   ],
+   "title": "AI 优化提示词（Anima 写法）"
+  },
+  {
+   "id": 33,
+   "type": "Note",
+   "pos": [
+    4260,
+    490
+   ],
+   "size": [
+    460,
+    250
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【AI 优化提示词】打开后，把你写的提示词扩写成 Anima 的写法（标签 + 一段自然语言）。\n● 模型：本地 Qwen3-VL-8B，第一次用会自动下载；显存小选 4B。\n  选「API」要先在 WWY 启动器「设置 → 报错诊断」里填 Key（没用启动器就填插件的 config.json）。\n● 「补外貌 / 补服装…」：关掉哪一类，AI 就不新加哪一类。挂了角色 LoRA 时把「补外貌」关掉。\n● 写得不满意：把「种子」换个数字，再运行就重写一遍。\n● 实际送去画图的提示词，看 ② 里的「最终提示词」。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 34,
+   "type": "LoadImage",
+   "pos": [
+    4780,
+    0
+   ],
+   "size": [
+    330,
+    420
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      32,
+      36
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "anima_00096_.png",
+    "image"
+   ],
+   "title": "反推参考图"
+  },
+  {
+   "id": 35,
+   "type": "Note",
+   "pos": [
+    4780,
+    460
+   ],
+   "size": [
+    330,
+    280
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【反推】照着一张图写提示词。\n1. 打开这一组，在「反推参考图」里上传图片。\n2. 再打开「反推 ② WD14 标签」或「反推 ③ 自然语言」，也可以两个都开。\n3. 运行。反推出来的内容自动接在你写的提示词后面。\n只想借动作和构图、换成自己的角色：在 ② 的「标签筛选」里打开「去掉人物特征」。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 36,
+   "type": "WWYTagger",
+   "pos": [
+    5170,
+    0
+   ],
+   "size": [
+    330,
+    180
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "图像",
+     "type": "IMAGE",
+     "link": 32
+    }
+   ],
+   "outputs": [
+    {
+     "name": "标签",
+     "type": "STRING",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WWYTagger"
+   },
+   "widgets_values": [
+    "wd-eva02-large-tagger-v3",
+    0.35,
+    0.85,
+    true
+   ]
+  },
+  {
+   "id": 37,
+   "type": "WWYTagFilter",
+   "pos": [
+    5170,
+    220
+   ],
+   "size": [
+    330,
+    420
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "标签",
+     "type": "STRING",
+     "link": 33
+    }
+   ],
+   "outputs": [
+    {
+     "name": "标签",
+     "type": "STRING",
+     "links": [
+      34,
+      35,
+      37
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WWYTagFilter"
+   },
+   "widgets_values": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    "",
+    "",
+    40
+   ],
+   "title": "标签筛选"
+  },
+  {
+   "id": 38,
+   "type": "PreviewAny",
+   "pos": [
+    5520,
+    0
+   ],
+   "size": [
+    330,
+    640
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "反推标签（筛选后）"
+  },
+  {
+   "id": 39,
+   "type": "WWYCaption",
+   "pos": [
+    5910,
+    0
+   ],
+   "size": [
+    360,
+    440
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "图像",
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "name": "参考标签",
+     "type": "STRING",
+     "link": 37,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "描述",
+     "type": "STRING",
+     "links": [
+      38,
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WWYCaption"
+   },
+   "widgets_values": [
+    "ToriiGate 0.5（二次元专精）",
+    "详细描述（通用）",
+    "",
+    "短",
+    true,
+    false,
+    400,
+    0.6,
+    "自动",
+    true
+   ]
+  },
+  {
+   "id": 40,
+   "type": "PreviewAny",
+   "pos": [
+    6290,
+    0
+   ],
+   "size": [
+    360,
+    440
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 38
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "反推描述"
+  },
+  {
+   "id": 41,
+   "type": "LoadImage",
+   "pos": [
+    4260,
+    880
+   ],
+   "size": [
+    330,
+    330
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "COMBO",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "选择文件上传",
+     "name": "upload",
+     "type": "IMAGEUPLOAD",
+     "widget": {
+      "name": "upload"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    },
+    {
+     "localized_name": "遮罩",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "参考图",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "00037-1447017843.png",
+    "image"
+   ]
+  },
+  {
+   "id": 42,
+   "type": "AIO_Preprocessor",
+   "pos": [
+    4630,
+    880
+   ],
+   "size": [
+    760,
+    82
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "localized_name": "preprocessor",
+     "name": "preprocessor",
+     "shape": 7,
+     "type": "COMBO",
+     "widget": {
+      "name": "preprocessor"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "resolution",
+     "name": "resolution",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "resolution"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "title": "预处理（骨骼 DWPreprocessor / 深度 DepthAnythingV2Preprocessor / 线稿 AnimeLineArtPreprocessor）",
+   "properties": {
+    "cnr_id": "comfyui_controlnet_aux",
+    "ver": "136f125c89aed92ced1b6fbb491e13719b72fcc0",
+    "Node name for S&R": "AIO_Preprocessor"
+   },
+   "widgets_values": [
+    "AnimeLineArtPreprocessor",
+    1024
+   ]
+  },
+  {
+   "id": 43,
+   "type": "ModelPatchLoader",
+   "pos": [
+    4630,
+    1000
+   ],
+   "size": [
+    330,
+    58
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "名称",
+     "name": "name",
+     "type": "COMBO",
+     "widget": {
+      "name": "name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "模型补丁",
+     "name": "MODEL_PATCH",
+     "type": "MODEL_PATCH",
+     "links": [
+      44
+     ]
+    }
+   ],
+   "title": "CN 模型（要和预处理对应）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "ModelPatchLoader",
+    "models": [
+     {
+      "name": "anima-lllite-any-test-like-1-step2000.safetensors",
+      "url": "https://huggingface.co/Mooshie/Anima-LLLite/resolve/main/anima-lllite-any-test-like-1-step2000.safetensors",
+      "directory": "model_patches"
+     }
+    ]
+   },
+   "widgets_values": [
+    "anima-lllite-any-test-like-1-step2000.safetensors"
+   ]
+  },
+  {
+   "id": 44,
+   "type": "AnimaLLLiteApply",
+   "pos": [
+    4630,
+    1100
+   ],
+   "size": [
+    330,
+    166
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 154
+    },
+    {
+     "localized_name": "模型补丁",
+     "name": "model_patch",
+     "type": "MODEL_PATCH",
+     "link": 44
+    },
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 42
+    },
+    {
+     "localized_name": "掩码",
+     "name": "mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "localized_name": "强度",
+     "name": "strength",
+     "type": "FLOAT",
+     "widget": {
+      "name": "strength"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "起始百分比",
+     "name": "start_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "start_percent"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "结束百分比",
+     "name": "end_percent",
+     "type": "FLOAT",
+     "widget": {
+      "name": "end_percent"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "模型",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      46
+     ]
+    }
+   ],
+   "title": "应用 ControlNet（强度 / 开始 / 结束）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "AnimaLLLiteApply"
+   },
+   "widgets_values": [
+    1,
+    0,
+    0.8
+   ]
+  },
+  {
+   "id": 45,
+   "type": "PreviewImage",
+   "pos": [
+    5000,
+    1000
+   ],
+   "size": [
+    390,
+    370
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 43
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "title": "预览：控制图",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "PreviewImage"
+   }
+  },
+  {
+   "id": 46,
+   "type": "Note",
+   "pos": [
+    4260,
+    1400
+   ],
+   "size": [
+    1130,
+    300
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【ControlNet】照着参考图的线条 / 姿势 / 远近来画。\n1. 打开这一组，在「参考图」里上传图片。\n2. 「预处理」和「CN 模型」要配对：\n   线稿 AnimeLineArtPreprocessor → lineart 或 any-test（默认）\n   骨骼 DWPreprocessor → pose　　深度 DepthAnythingV2Preprocessor → depth\n   涂鸦 FakeScribblePreprocessor → scribble\n3. 线稿、涂鸦、any-test：同时打开「CN 反相」。骨骼、深度：关掉。\n   骨骼（DWPreprocessor）：ComfyUI 放在带中文的文件夹里会报错「open file failed」，整合包请放纯英文路径。\n4. 运行前看一眼「预览：控制图」。线稿类应该是白底黑线。\n● 强度 1、结束 0.8 是推荐值。管得太死把强度降到 0.6–0.8；不听话就把结束拉到 1。\n● 其它 CN 模型下载：huggingface.co/Mooshie/Anima-LLLite ，放进 models\\model_patches。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 47,
+   "type": "ImageInvert",
+   "pos": [
+    5450,
+    880
+   ],
+   "size": [
+    380,
+    26
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 41
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      42,
+      43
+     ]
+    }
+   ],
+   "title": "反相：白底黑线",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "ImageInvert"
+   }
+  },
+  {
+   "id": 48,
+   "type": "LoadImageInpaintWebUI",
+   "pos": [
+    5910,
+    880
+   ],
+   "size": [
+    360,
+    560
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 47
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": []
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      50
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      53
+     ]
+    },
+    {
+     "name": "original_image",
+     "type": "IMAGE",
+     "links": [
+      48,
+      51
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImageInpaintWebUI"
+   },
+   "widgets_values": [
+    "Anima全家桶_重绘示例.png",
+    4,
+    "inpaint_masked",
+    "original",
+    32
+   ],
+   "title": "局部重绘：上传图（右键 → Open in MaskEditor，涂要重画的地方）"
+  },
+  {
+   "id": 49,
+   "type": "FloatConstant",
+   "pos": [
+    6310,
+    880
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "FLOAT",
+     "links": [
+      54
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FloatConstant",
+    "cnr_id": "comfyui-kjnodes"
+   },
+   "widgets_values": [
+    0.75
+   ],
+   "title": "局部重绘降噪"
+  },
+  {
+   "id": 50,
+   "type": "InpaintComposite",
+   "pos": [
+    6310,
+    980
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "original",
+     "type": "IMAGE",
+     "link": 48
+    },
+    {
+     "name": "inpainted",
+     "type": "IMAGE",
+     "link": 49
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 50
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      52,
+      55
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "InpaintComposite"
+   },
+   "widgets_values": [],
+   "title": "贴回原图（蒙版外是原图像素）"
+  },
+  {
+   "id": 51,
+   "type": "Note",
+   "pos": [
+    6310,
+    1120
+   ],
+   "size": [
+    300,
+    400
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【局部重绘】只改图上的一小块。\n1. 打开这一组，在左边上传要改的图。\n2. 在图上点右键 →「Open in MaskEditor」（遮罩编辑器），把要改的地方涂上，保存。\n3. 提示词：质量词、角色、衣服都留着，只改要变的那个词（比如 blue eyes 改成 red eyes）。\n4. 运行。\n● 降噪 0.75：换颜色、换表情够用。改得太多就降到 0.5；没变化就加到 0.85。\n● 蒙版外面是原图的像素，一点不变。贴回去的图照常走放大、修脸、修手。\n● 这一组开着的时候，Krea2 构图不起作用（局部重绘优先）。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 52,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    6650,
+    880
+   ],
+   "size": [
+    460,
+    640
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 51,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 52,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：原图 ↔ 局部重绘"
+  },
+  {
+   "id": 53,
+   "type": "UNETLoader",
+   "pos": [
+    4260,
+    1940
+   ],
+   "size": [
+    330,
+    82
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      62
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "krea2_raw_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "krea2_raw_int8_convrot.safetensors",
+    "default"
+   ],
+   "title": "Krea2 模型"
+  },
+  {
+   "id": 54,
+   "type": "CLIPLoader",
+   "pos": [
+    4260,
+    2060
+   ],
+   "size": [
+    330,
+    106
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      60,
+      61
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "models": [
+     {
+      "name": "qwen3vl_4b_bf16.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_bf16.safetensors",
+      "directory": "text_encoders"
+     }
+    ]
+   },
+   "widgets_values": [
+    "qwen3vl_4b_bf16.safetensors",
+    "krea2",
+    "default"
+   ],
+   "title": "Krea2 文本编码器"
+  },
+  {
+   "id": 55,
+   "type": "Note",
+   "pos": [
+    4260,
+    2210
+   ],
+   "size": [
+    330,
+    440
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【Krea2 构图 → Anima 重画】场面复杂、人多、透视难的时候用。\n先让 Krea2 按提示词画一张定构图，再交给 Anima 重画一遍。\n● 打开这一组就行，提示词会自动改写成 Krea2 要的自然语言（本地 Qwen3-VL，第一次用会自动下载）。\n● 「Anima 重画降噪」0.6：越大越不像 Krea2 的构图，越小越像 Krea2 的画面。\n● Krea2 模型很大（主模型约 13 GB、文本编码器约 9 GB），显存小于 12 GB 不建议开。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 56,
+   "type": "WWYPromptEnhance",
+   "pos": [
+    4630,
+    1940
+   ],
+   "size": [
+    400,
+    470
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "link": 57
+    }
+   ],
+   "outputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      58,
+      59
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WWYPromptEnhance"
+   },
+   "widgets_values": [
+    "纯自然语言（Krea2 等）",
+    "Qwen3-VL-8B（本地）",
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    "",
+    2048,
+    0.6,
+    1,
+    true
+   ],
+   "title": "AI 改写成自然语言（Krea2 用）"
+  },
+  {
+   "id": 57,
+   "type": "CLIPTextEncode",
+   "pos": [
+    5070,
+    1940
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 60
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 58
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      63
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Krea2 正面"
+  },
+  {
+   "id": 58,
+   "type": "CLIPTextEncode",
+   "pos": [
+    5070,
+    2100
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 61
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      64
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "low quality, worst quality, blurry, jpeg artifacts, watermark, text, signature"
+   ],
+   "title": "Krea2 负面"
+  },
+  {
+   "id": 59,
+   "type": "PreviewAny",
+   "pos": [
+    4630,
+    2450
+   ],
+   "size": [
+    840,
+    200
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": [],
+   "title": "Krea2 用的提示词"
+  },
+  {
+   "id": 60,
+   "type": "KSampler",
+   "pos": [
+    5510,
+    1940
+   ],
+   "size": [
+    300,
+    262
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 62
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 63
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 64
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      66
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20261110,
+    "randomize",
+    28,
+    4.5,
+    "euler",
+    "simple",
+    1.0
+   ],
+   "title": "Krea2 构图采样"
+  },
+  {
+   "id": 61,
+   "type": "VAEDecode",
+   "pos": [
+    5510,
+    2250
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 66
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 67
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      68,
+      70
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": [],
+   "title": "Krea2 解码"
+  },
+  {
+   "id": 62,
+   "type": "VAEEncode",
+   "pos": [
+    5510,
+    2340
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 68
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 69
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      72
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": [],
+   "title": "编码给 Anima"
+  },
+  {
+   "id": 63,
+   "type": "FloatConstant",
+   "pos": [
+    5510,
+    2430
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "value",
+     "type": "FLOAT",
+     "links": [
+      74
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FloatConstant",
+    "cnr_id": "comfyui-kjnodes"
+   },
+   "widgets_values": [
+    0.6
+   ],
+   "title": "Anima 重画降噪（越大越不像 Krea2）"
+  },
+  {
+   "id": 64,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    5850,
+    1940
+   ],
+   "size": [
+    560,
+    760
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 70,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 71,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：Krea2 构图 ↔ Anima 重画"
+  },
+  {
+   "id": 65,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    0,
+    1200
+   ],
+   "size": [
+    320,
+    58
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "模型名称",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "放大模型",
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "links": [
+      76
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "UpscaleModelLoader",
+    "models": [
+     {
+      "name": "4x-AnimeSharp.safetensors",
+      "url": "https://huggingface.co/Kim2091/AnimeSharp/resolve/main/4x-AnimeSharp.safetensors",
+      "directory": "upscale_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "4x-AnimeSharp.safetensors"
+   ]
+  },
+  {
+   "id": 66,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    0,
+    1300
+   ],
+   "size": [
+    320,
+    46
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "放大模型",
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 76
+    },
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 77
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      78
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "ImageUpscaleWithModel"
+   }
+  },
+  {
+   "id": 67,
+   "type": "ImageScaleBy",
+   "pos": [
+    0,
+    1390
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 78
+    },
+    {
+     "localized_name": "缩放算法",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放系数",
+     "name": "scale_by",
+     "type": "FLOAT",
+     "widget": {
+      "name": "scale_by"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      79
+     ]
+    }
+   ],
+   "title": "缩回 ×0.325（4 倍模型 → 合计 ×1.3）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "ImageScaleBy"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.325
+   ]
+  },
+  {
+   "id": 68,
+   "type": "VAEEncode",
+   "pos": [
+    0,
+    1510
+   ],
+   "size": [
+    320,
+    46
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "像素",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 79
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 80
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      81
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 69,
+   "type": "KSampler",
+   "pos": [
+    360,
+    1200
+   ],
+   "size": [
+    300,
+    262
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 155
+    },
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 104
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 105
+    },
+    {
+     "localized_name": "Latent图像",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 81
+    },
+    {
+     "localized_name": "种子",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "步数",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 102
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 101
+    },
+    {
+     "localized_name": "采样器名称",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "调度器",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "降噪",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      82
+     ]
+    }
+   ],
+   "title": "放大1 采样（降噪 0.35：越大改得越多）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20260930,
+    "fixed",
+    20,
+    4.5,
+    "euler",
+    "simple",
+    0.35
+   ]
+  },
+  {
+   "id": 70,
+   "type": "VAEDecode",
+   "pos": [
+    360,
+    1510
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 82
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 83
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      85,
+      86,
+      99
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 71,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    0,
+    1600
+   ],
+   "size": [
+    660,
+    560
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 84,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 85,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：底图 ↔ 放大1"
+  },
+  {
+   "id": 72,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    0,
+    2200
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "IMAGE",
+     "link": 86
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "IMAGE",
+     "link": 87
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_04",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_05",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "IMAGE",
+     "name": "*",
+     "type": "IMAGE",
+     "links": [
+      89,
+      96
+     ]
+    }
+   ],
+   "title": "放大1 结果（关掉时用底图）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 73,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    740,
+    1200
+   ],
+   "size": [
+    320,
+    58
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "模型名称",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "放大模型",
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "links": [
+      88
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "UpscaleModelLoader",
+    "models": [
+     {
+      "name": "4x-AnimeSharp.safetensors",
+      "url": "https://huggingface.co/Kim2091/AnimeSharp/resolve/main/4x-AnimeSharp.safetensors",
+      "directory": "upscale_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "4x-AnimeSharp.safetensors"
+   ]
+  },
+  {
+   "id": 74,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    740,
+    1300
+   ],
+   "size": [
+    320,
+    46
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "放大模型",
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 88
+    },
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 89
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      90
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "ImageUpscaleWithModel"
+   }
+  },
+  {
+   "id": 75,
+   "type": "ImageScaleBy",
+   "pos": [
+    740,
+    1390
+   ],
+   "size": [
+    320,
+    82
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "图像",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 90
+    },
+    {
+     "localized_name": "缩放算法",
+     "name": "upscale_method",
+     "type": "COMBO",
+     "widget": {
+      "name": "upscale_method"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "缩放系数",
+     "name": "scale_by",
+     "type": "FLOAT",
+     "widget": {
+      "name": "scale_by"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      91
+     ]
+    }
+   ],
+   "title": "缩回 ×0.325（4 倍模型 → 合计 ×1.3）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "ImageScaleBy"
+   },
+   "widgets_values": [
+    "lanczos",
+    0.325
+   ]
+  },
+  {
+   "id": 76,
+   "type": "VAEEncode",
+   "pos": [
+    740,
+    1510
+   ],
+   "size": [
+    320,
+    46
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "像素",
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 91
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 92
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      93
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "VAEEncode"
+   }
+  },
+  {
+   "id": 77,
+   "type": "KSampler",
+   "pos": [
+    1100,
+    1200
+   ],
+   "size": [
+    300,
+    262
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "模型",
+     "name": "model",
+     "type": "MODEL",
+     "link": 156
+    },
+    {
+     "localized_name": "正面条件",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 109
+    },
+    {
+     "localized_name": "负面条件",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 110
+    },
+    {
+     "localized_name": "Latent图像",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 93
+    },
+    {
+     "localized_name": "种子",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "步数",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 107
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 106
+    },
+    {
+     "localized_name": "采样器名称",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "调度器",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "降噪",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "Latent",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      94
+     ]
+    }
+   ],
+   "title": "放大2 采样（降噪 0.3）",
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    20260931,
+    "fixed",
+    16,
+    4.5,
+    "euler",
+    "simple",
+    0.3
+   ]
+  },
+  {
+   "id": 78,
+   "type": "VAEDecode",
+   "pos": [
+    1100,
+    1510
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "Latent",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 94
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 95
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "图像",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      97,
+      98
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "VAEDecode"
+   }
+  },
+  {
+   "id": 79,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    740,
+    1600
+   ],
+   "size": [
+    660,
+    560
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 96,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 97,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：放大1 ↔ 放大2"
+  },
+  {
+   "id": 80,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    740,
+    2200
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "IMAGE",
+     "link": 98
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "IMAGE",
+     "link": 99
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "IMAGE",
+     "link": 100
+    },
+    {
+     "dir": 3,
+     "name": "any_04",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_05",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "IMAGE",
+     "name": "*",
+     "type": "IMAGE",
+     "links": [
+      111,
+      118,
+      121
+     ]
+    }
+   ],
+   "title": "放大后的图（取最后一段开着的）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 81,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    1480,
+    1200
+   ],
+   "size": [
+    320,
+    58
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "localized_name": "模型名称",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "放大模型",
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "links": [
+      116
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.33.2",
+    "Node name for S&R": "UpscaleModelLoader",
+    "models": [
+     {
+      "name": "4x-AnimeSharp.safetensors",
+      "url": "https://huggingface.co/Kim2091/AnimeSharp/resolve/main/4x-AnimeSharp.safetensors",
+      "directory": "upscale_models"
+     }
+    ]
+   },
+   "widgets_values": [
+    "4x-AnimeSharp.safetensors"
+   ]
+  },
+  {
+   "id": 82,
+   "type": "Note",
+   "pos": [
+    1480,
+    1300
+   ],
+   "size": [
+    320,
+    540
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【分块放大】把图切成一块一块，每块重画一遍再拼起来。显存小也能出很大的图。\n● 接在放大1、放大2 后面，再放大 2 倍（「upscale_by」可以改）。\n  只想用它，可以把放大1、放大2 关掉。\n● 降噪 0.25。调大细节更多，但每一块容易各画各的（多出小脸、小人）；出现了就降到 0.15–0.2。\n● 每块 1024×1024。块和块之间能看出接缝时，把「seam_fix_mode」改成 Band Pass。\n● 图越大块越多，时间按块数涨。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 83,
+   "type": "UltimateSDUpscale",
+   "pos": [
+    1840,
+    1200
+   ],
+   "size": [
+    300,
+    640
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 111
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 157
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 113
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 114
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 115
+    },
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 116
+    },
+    {
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 117
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      119,
+      120
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UltimateSDUpscale",
+    "cnr_id": "comfyui_ultimatesdupscale"
+   },
+   "widgets_values": [
+    2.0,
+    20260932,
+    "fixed",
+    12,
+    4.5,
+    "euler",
+    "simple",
+    0.25,
+    "Linear",
+    1024,
+    1024,
+    16,
+    32,
+    "None",
+    1.0,
+    64,
+    8,
+    16,
+    true,
+    false,
+    1
+   ],
+   "title": "分块放大（降噪 0.25）"
+  },
+  {
+   "id": 84,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    1480,
+    1880
+   ],
+   "size": [
+    660,
+    560
+   ],
+   "flags": {},
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 118,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 119,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：放大前 ↔ 分块放大"
+  },
+  {
+   "id": 85,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    1480,
+    2490
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "any_01",
+     "type": "IMAGE",
+     "link": 120
+    },
+    {
+     "dir": 3,
+     "name": "any_02",
+     "type": "IMAGE",
+     "link": 121
+    },
+    {
+     "dir": 3,
+     "name": "any_03",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_04",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "dir": 3,
+     "name": "any_05",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "dir": 4,
+     "label": "IMAGE",
+     "name": "*",
+     "type": "IMAGE",
+     "links": [
+      124,
+      126,
+      128
+     ]
+    }
+   ],
+   "title": "分块放大后的图（关掉时用上一步的）",
+   "properties": {
+    "cnr_id": "rgthree-comfy",
+    "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+   }
+  },
+  {
+   "id": 86,
+   "type": "UltralyticsDetectorProvider",
+   "pos": [
+    2220,
+    1200
+   ],
+   "size": [
+    300,
+    78
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "BBOX_DETECTOR",
+     "name": "BBOX_DETECTOR",
+     "type": "BBOX_DETECTOR",
+     "slot_index": 0,
+     "links": [
+      122
+     ]
+    },
+    {
+     "localized_name": "SEGM_DETECTOR",
+     "name": "SEGM_DETECTOR",
+     "type": "SEGM_DETECTOR",
+     "slot_index": 1,
+     "links": [
+      123
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "UltralyticsDetectorProvider",
+    "models": [
+     {
+      "name": "bbox/face_yolov8m.pt",
+      "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt",
+      "directory": "ultralytics"
+     }
+    ]
+   },
+   "widgets_values": [
+    "bbox/face_yolov8m.pt"
+   ]
+  },
+  {
+   "id": 87,
+   "type": "ImpactSimpleDetectorSEGS",
+   "pos": [
+    2220,
+    1310
+   ],
+   "size": [
+    300,
+    310
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "bbox_detector",
+     "name": "bbox_detector",
+     "type": "BBOX_DETECTOR",
+     "link": 122
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 124
+    },
+    {
+     "localized_name": "sam_model_opt",
+     "name": "sam_model_opt",
+     "shape": 7,
+     "type": "SAM_MODEL",
+     "link": 143
+    },
+    {
+     "localized_name": "segm_detector_opt",
+     "name": "segm_detector_opt",
+     "shape": 7,
+     "type": "SEGM_DETECTOR",
+     "link": 123
+    },
+    {
+     "localized_name": "bbox_threshold",
+     "name": "bbox_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "bbox_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bbox_dilation",
+     "name": "bbox_dilation",
+     "type": "INT",
+     "widget": {
+      "name": "bbox_dilation"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "crop_factor",
+     "name": "crop_factor",
+     "type": "FLOAT",
+     "widget": {
+      "name": "crop_factor"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "drop_size",
+     "name": "drop_size",
+     "type": "INT",
+     "widget": {
+      "name": "drop_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sub_threshold",
+     "name": "sub_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sub_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sub_dilation",
+     "name": "sub_dilation",
+     "type": "INT",
+     "widget": {
+      "name": "sub_dilation"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sub_bbox_expansion",
+     "name": "sub_bbox_expansion",
+     "type": "INT",
+     "widget": {
+      "name": "sub_bbox_expansion"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sam_mask_hint_threshold",
+     "name": "sam_mask_hint_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sam_mask_hint_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "post_dilation",
+     "name": "post_dilation",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "post_dilation"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SEGS",
+     "name": "SEGS",
+     "type": "SEGS",
+     "slot_index": 0,
+     "links": [
+      125
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "ImpactSimpleDetectorSEGS"
+   },
+   "widgets_values": [
+    0.5,
+    0,
+    2.5,
+    10,
+    0.5,
+    0,
+    0,
+    0.7,
+    2
+   ]
+  },
+  {
+   "id": 88,
+   "type": "ImpactGaussianBlurMaskInSEGS",
+   "pos": [
+    2220,
+    1670
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "segs",
+     "name": "segs",
+     "type": "SEGS",
+     "link": 125
+    },
+    {
+     "localized_name": "kernel_size",
+     "name": "kernel_size",
+     "type": "INT",
+     "widget": {
+      "name": "kernel_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sigma",
+     "name": "sigma",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sigma"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SEGS",
+     "name": "SEGS",
+     "type": "SEGS",
+     "slot_index": 0,
+     "links": [
+      127
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "ImpactGaussianBlurMaskInSEGS"
+   },
+   "widgets_values": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": 89,
+   "type": "DetailerForEachDebugPipe",
+   "pos": [
+    2550,
+    1200
+   ],
+   "size": [
+    400,
+    760
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 126
+    },
+    {
+     "localized_name": "segs",
+     "name": "segs",
+     "type": "SEGS",
+     "link": 127
+    },
+    {
+     "localized_name": "basic_pipe",
+     "name": "basic_pipe",
+     "type": "BASIC_PIPE",
+     "link": 144
+    },
+    {
+     "localized_name": "detailer_hook",
+     "name": "detailer_hook",
+     "shape": 7,
+     "type": "DETAILER_HOOK",
+     "link": null
+    },
+    {
+     "localized_name": "refiner_basic_pipe_opt",
+     "name": "refiner_basic_pipe_opt",
+     "shape": 7,
+     "type": "BASIC_PIPE",
+     "link": null
+    },
+    {
+     "localized_name": "scheduler_func_opt",
+     "name": "scheduler_func_opt",
+     "shape": 7,
+     "type": "SCHEDULER_FUNC",
+     "link": null
+    },
+    {
+     "localized_name": "guide_size",
+     "name": "guide_size",
+     "type": "FLOAT",
+     "widget": {
+      "name": "guide_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "guide_size_for",
+     "name": "guide_size_for",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "guide_size_for"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "max_size",
+     "name": "max_size",
+     "type": "FLOAT",
+     "widget": {
+      "name": "max_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 146
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 145
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "feather",
+     "name": "feather",
+     "type": "INT",
+     "widget": {
+      "name": "feather"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "noise_mask",
+     "name": "noise_mask",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "noise_mask"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "force_inpaint",
+     "name": "force_inpaint",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "force_inpaint"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "wildcard",
+     "name": "wildcard",
+     "type": "STRING",
+     "widget": {
+      "name": "wildcard"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "refiner_ratio",
+     "name": "refiner_ratio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "refiner_ratio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cycle",
+     "name": "cycle",
+     "type": "INT",
+     "widget": {
+      "name": "cycle"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "inpaint_model",
+     "name": "inpaint_model",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "inpaint_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "noise_mask_feather",
+     "name": "noise_mask_feather",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "noise_mask_feather"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tiled_encode",
+     "name": "tiled_encode",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "tiled_encode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tiled_decode",
+     "name": "tiled_decode",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "tiled_decode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      129,
+      132,
+      134,
+      136
+     ]
+    },
+    {
+     "localized_name": "segs",
+     "name": "segs",
+     "type": "SEGS",
+     "slot_index": 1,
+     "links": []
+    },
+    {
+     "localized_name": "basic_pipe",
+     "name": "basic_pipe",
+     "type": "BASIC_PIPE",
+     "slot_index": 2,
+     "links": []
+    },
+    {
+     "localized_name": "cropped",
+     "name": "cropped",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 3,
+     "links": []
+    },
+    {
+     "localized_name": "cropped_refined",
+     "name": "cropped_refined",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 4,
+     "links": []
+    },
+    {
+     "localized_name": "cropped_refined_alpha",
+     "name": "cropped_refined_alpha",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 5,
+     "links": []
+    },
+    {
+     "localized_name": "cnet_images",
+     "name": "cnet_images",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 6,
+     "links": []
+    }
+   ],
+   "title": "修脸（denoise 0.4：修坏了降到 0.3）",
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "DetailerForEachDebugPipe"
+   },
+   "widgets_values": [
+    1024,
+    false,
+    1024,
+    20260920,
+    "fixed",
+    20,
+    4.5,
+    "euler",
+    "simple",
+    0.4,
+    5,
+    true,
+    true,
+    "",
+    0.2,
+    1,
+    false,
+    20,
+    false,
+    false
+   ]
+  },
+  {
+   "id": 90,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    2220,
+    2000
+   ],
+   "size": [
+    730,
+    700
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 128,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 129,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：放大后 ↔ 修脸"
+  },
+  {
+   "id": 91,
+   "type": "UltralyticsDetectorProvider",
+   "pos": [
+    2990,
+    1200
+   ],
+   "size": [
+    300,
+    78
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "BBOX_DETECTOR",
+     "name": "BBOX_DETECTOR",
+     "type": "BBOX_DETECTOR",
+     "slot_index": 0,
+     "links": [
+      130
+     ]
+    },
+    {
+     "localized_name": "SEGM_DETECTOR",
+     "name": "SEGM_DETECTOR",
+     "type": "SEGM_DETECTOR",
+     "slot_index": 1,
+     "links": [
+      131
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "UltralyticsDetectorProvider",
+    "models": [
+     {
+      "name": "bbox/hand_yolov8s.pt",
+      "url": "https://huggingface.co/Bingsu/adetailer/resolve/main/hand_yolov8s.pt",
+      "directory": "ultralytics"
+     }
+    ]
+   },
+   "widgets_values": [
+    "bbox/hand_yolov8s.pt"
+   ]
+  },
+  {
+   "id": 92,
+   "type": "ImpactSimpleDetectorSEGS",
+   "pos": [
+    2990,
+    1310
+   ],
+   "size": [
+    300,
+    310
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "bbox_detector",
+     "name": "bbox_detector",
+     "type": "BBOX_DETECTOR",
+     "link": 130
+    },
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 132
+    },
+    {
+     "localized_name": "sam_model_opt",
+     "name": "sam_model_opt",
+     "shape": 7,
+     "type": "SAM_MODEL",
+     "link": 147
+    },
+    {
+     "localized_name": "segm_detector_opt",
+     "name": "segm_detector_opt",
+     "shape": 7,
+     "type": "SEGM_DETECTOR",
+     "link": 131
+    },
+    {
+     "localized_name": "bbox_threshold",
+     "name": "bbox_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "bbox_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "bbox_dilation",
+     "name": "bbox_dilation",
+     "type": "INT",
+     "widget": {
+      "name": "bbox_dilation"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "crop_factor",
+     "name": "crop_factor",
+     "type": "FLOAT",
+     "widget": {
+      "name": "crop_factor"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "drop_size",
+     "name": "drop_size",
+     "type": "INT",
+     "widget": {
+      "name": "drop_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sub_threshold",
+     "name": "sub_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sub_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sub_dilation",
+     "name": "sub_dilation",
+     "type": "INT",
+     "widget": {
+      "name": "sub_dilation"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sub_bbox_expansion",
+     "name": "sub_bbox_expansion",
+     "type": "INT",
+     "widget": {
+      "name": "sub_bbox_expansion"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sam_mask_hint_threshold",
+     "name": "sam_mask_hint_threshold",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sam_mask_hint_threshold"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "post_dilation",
+     "name": "post_dilation",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "post_dilation"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SEGS",
+     "name": "SEGS",
+     "type": "SEGS",
+     "slot_index": 0,
+     "links": [
+      133
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "ImpactSimpleDetectorSEGS"
+   },
+   "widgets_values": [
+    0.4,
+    0,
+    2.5,
+    10,
+    0.5,
+    0,
+    0,
+    0.7,
+    2
+   ]
+  },
+  {
+   "id": 93,
+   "type": "ImpactGaussianBlurMaskInSEGS",
+   "pos": [
+    2990,
+    1670
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "segs",
+     "name": "segs",
+     "type": "SEGS",
+     "link": 133
+    },
+    {
+     "localized_name": "kernel_size",
+     "name": "kernel_size",
+     "type": "INT",
+     "widget": {
+      "name": "kernel_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "sigma",
+     "name": "sigma",
+     "type": "FLOAT",
+     "widget": {
+      "name": "sigma"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SEGS",
+     "name": "SEGS",
+     "type": "SEGS",
+     "slot_index": 0,
+     "links": [
+      135
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "ImpactGaussianBlurMaskInSEGS"
+   },
+   "widgets_values": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": 94,
+   "type": "DetailerForEachDebugPipe",
+   "pos": [
+    3320,
+    1200
+   ],
+   "size": [
+    400,
+    760
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "link": 134
+    },
+    {
+     "localized_name": "segs",
+     "name": "segs",
+     "type": "SEGS",
+     "link": 135
+    },
+    {
+     "localized_name": "basic_pipe",
+     "name": "basic_pipe",
+     "type": "BASIC_PIPE",
+     "link": 148
+    },
+    {
+     "localized_name": "detailer_hook",
+     "name": "detailer_hook",
+     "shape": 7,
+     "type": "DETAILER_HOOK",
+     "link": null
+    },
+    {
+     "localized_name": "refiner_basic_pipe_opt",
+     "name": "refiner_basic_pipe_opt",
+     "shape": 7,
+     "type": "BASIC_PIPE",
+     "link": null
+    },
+    {
+     "localized_name": "scheduler_func_opt",
+     "name": "scheduler_func_opt",
+     "shape": 7,
+     "type": "SCHEDULER_FUNC",
+     "link": null
+    },
+    {
+     "localized_name": "guide_size",
+     "name": "guide_size",
+     "type": "FLOAT",
+     "widget": {
+      "name": "guide_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "guide_size_for",
+     "name": "guide_size_for",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "guide_size_for"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "max_size",
+     "name": "max_size",
+     "type": "FLOAT",
+     "widget": {
+      "name": "max_size"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "widget": {
+      "name": "seed"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "steps",
+     "name": "steps",
+     "type": "INT",
+     "widget": {
+      "name": "steps"
+     },
+     "link": 150
+    },
+    {
+     "localized_name": "cfg",
+     "name": "cfg",
+     "type": "FLOAT",
+     "widget": {
+      "name": "cfg"
+     },
+     "link": 149
+    },
+    {
+     "localized_name": "sampler_name",
+     "name": "sampler_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "sampler_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "widget": {
+      "name": "scheduler"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "denoise",
+     "name": "denoise",
+     "type": "FLOAT",
+     "widget": {
+      "name": "denoise"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "feather",
+     "name": "feather",
+     "type": "INT",
+     "widget": {
+      "name": "feather"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "noise_mask",
+     "name": "noise_mask",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "noise_mask"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "force_inpaint",
+     "name": "force_inpaint",
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "force_inpaint"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "wildcard",
+     "name": "wildcard",
+     "type": "STRING",
+     "widget": {
+      "name": "wildcard"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "refiner_ratio",
+     "name": "refiner_ratio",
+     "type": "FLOAT",
+     "widget": {
+      "name": "refiner_ratio"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "cycle",
+     "name": "cycle",
+     "type": "INT",
+     "widget": {
+      "name": "cycle"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "inpaint_model",
+     "name": "inpaint_model",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "inpaint_model"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "noise_mask_feather",
+     "name": "noise_mask_feather",
+     "shape": 7,
+     "type": "INT",
+     "widget": {
+      "name": "noise_mask_feather"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tiled_encode",
+     "name": "tiled_encode",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "tiled_encode"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "tiled_decode",
+     "name": "tiled_decode",
+     "shape": 7,
+     "type": "BOOLEAN",
+     "widget": {
+      "name": "tiled_decode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "image",
+     "name": "image",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      137,
+      151,
+      153
+     ]
+    },
+    {
+     "localized_name": "segs",
+     "name": "segs",
+     "type": "SEGS",
+     "slot_index": 1,
+     "links": []
+    },
+    {
+     "localized_name": "basic_pipe",
+     "name": "basic_pipe",
+     "type": "BASIC_PIPE",
+     "slot_index": 2,
+     "links": []
+    },
+    {
+     "localized_name": "cropped",
+     "name": "cropped",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 3,
+     "links": []
+    },
+    {
+     "localized_name": "cropped_refined",
+     "name": "cropped_refined",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 4,
+     "links": []
+    },
+    {
+     "localized_name": "cropped_refined_alpha",
+     "name": "cropped_refined_alpha",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 5,
+     "links": []
+    },
+    {
+     "localized_name": "cnet_images",
+     "name": "cnet_images",
+     "shape": 6,
+     "type": "IMAGE",
+     "slot_index": 6,
+     "links": []
+    }
+   ],
+   "title": "修手（denoise 0.45）",
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "DetailerForEachDebugPipe"
+   },
+   "widgets_values": [
+    1024,
+    false,
+    1024,
+    20260921,
+    "fixed",
+    20,
+    4.5,
+    "euler",
+    "simple",
+    0.45,
+    5,
+    true,
+    true,
+    "",
+    0.2,
+    1,
+    false,
+    20,
+    false,
+    false
+   ]
+  },
+  {
+   "id": 95,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    2990,
+    2000
+   ],
+   "size": [
+    730,
+    700
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 136,
+     "shape": 7
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 137,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [],
+   "title": "对比：修脸 ↔ 修手"
+  },
+  {
+   "id": 96,
+   "type": "SAMLoader",
+   "pos": [
+    3780,
+    1200
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model_name",
+     "name": "model_name",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_name"
+     },
+     "link": null
+    },
+    {
+     "localized_name": "device_mode",
+     "name": "device_mode",
+     "type": "COMBO",
+     "widget": {
+      "name": "device_mode"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SAM_MODEL",
+     "name": "SAM_MODEL",
+     "type": "SAM_MODEL",
+     "slot_index": 0,
+     "links": [
+      143,
+      147
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "SAMLoader",
+    "models": [
+     {
+      "name": "sam_vit_b_01ec64.pth",
+      "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+      "directory": "sams"
+     }
+    ]
+   },
+   "widgets_values": [
+    "sam_vit_b_01ec64.pth",
+    "AUTO"
+   ]
+  },
+  {
+   "id": 97,
+   "type": "ToBasicPipe",
+   "pos": [
+    3780,
+    1320
+   ],
+   "size": [
+    300,
+    126
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 158
+    },
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 162
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 140
+    },
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 141
+    },
+    {
+     "localized_name": "negative",
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 142
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "basic_pipe",
+     "name": "basic_pipe",
+     "type": "BASIC_PIPE",
+     "slot_index": 0,
+     "links": [
+      144,
+      148
+     ]
+    }
+   ],
+   "properties": {
+    "cnr_id": "comfyui-workflow-encrypt",
+    "ver": "1.0.0",
+    "Node name for S&R": "ToBasicPipe"
+   }
+  },
+  {
+   "id": 98,
+   "type": "Note",
+   "pos": [
+    3840,
+    0
+   ],
+   "size": [
+    380,
+    1100
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "插件和模型清单",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【插件和模型清单】\n\n需要的插件（WWY 整合包里都带了；自己装的 ComfyUI，用 WWY 启动器的「诊断」能一键补齐）：\n  rgthree-comfy、ComfyUI-Impact-Pack、ComfyUI-Impact-Subpack、comfyui_controlnet_aux、ComfyUI-KJNodes、\n  ComfyUI_UltimateSDUpscale（分块放大）、\n  comfyui-zh-tag-autocomplete（中文标签补全 / 翻译）、comfyui-wwy-caption（反推 / AI 优化）、\n  ComfyUI-Inpaint-WebUI-Style（局部重绘）\n\n  comfyui-wwy-action-sets（随机动作集）：github.com/wangjue520/comfyui-wwy-action-sets\n\n需要的模型（文件名和 WWY 启动器「模型下载 → 常用模型一键下载」下下来的一样）：\n  【必须】Anima：anima-aesthetic-v1.1.safetensors → models\\diffusion_models\n          qwen_3_06b_base.safetensors → models\\text_encoders\n          qwen_image_vae.safetensors → models\\vae\n  【加速】anima-turbo-lora-v0.2.safetensors → models\\loras\n  【放大 / 分块放大】4x-AnimeSharp.safetensors → models\\upscale_models\n  【修脸修手】face_yolov8m.pt、hand_yolov8s.pt → models\\ultralytics\\bbox\n              sam_vit_b_01ec64.pth → models\\sams\n  【ControlNet】anima-lllite-any-test-like-1-step2000.safetensors → models\\model_patches\n  【Krea2 构图】krea2_raw_int8_convrot.safetensors → models\\diffusion_models\n                qwen3vl_4b_bf16.safetensors → models\\text_encoders\n  反推和 AI 优化用的模型第一次运行时自动下载。\n\n每个加载节点里都写了下载地址：启动器「诊断」会列出缺的模型，点一下就下到对的文件夹。\n用别的版本的 Anima（Base）也行，在 ① 的下拉框里重新选。\n用 Turbo 主模型（anima-turbo）：不要再开「加速」，把 ③ 里的「步数」改成 10、「CFG」改成 1。\n\n推荐参数：960×1408、24 步、CFG 4.5、er_sde + normal；放大、修脸修手 20 步。\n开加速：10 步、CFG 1、euler + simple；放大、修脸修手 8 步。\n放大降噪 0.35 / 0.3，分块放大 0.25，修脸 0.4，修手 0.45，局部重绘 0.75，Krea2 重画 0.6。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 99,
+   "type": "WWYActionSets",
+   "pos": [
+    -960,
+    0
+   ],
+   "size": [
+    480,
+    560
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "界面提示词",
+     "type": "STRING",
+     "link": 164
+    }
+   ],
+   "outputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      165
+     ]
+    },
+    {
+     "name": "动作集任务",
+     "type": "WWY_ACTION",
+     "links": [
+      168
+     ]
+    }
+   ],
+   "title": "随机动作集",
+   "properties": {
+    "Node name for S&R": "WWYActionSets",
+    "aux_id": "wangjue520/comfyui-wwy-action-sets"
+   },
+   "widgets_values": [
+    "示例\\角色.txt",
+    "示例\\动作集",
+    1,
+    "最前面",
+    "",
+    "",
+    false,
+    1,
+    1
+   ]
+  },
+  {
+   "id": 100,
+   "type": "WWYActionLora",
+   "pos": [
+    -440,
+    0
+   ],
+   "size": [
+    380,
+    90
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 159
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 163
+    },
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "link": 165
+    }
+   ],
+   "outputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "links": [
+      154,
+      155,
+      156,
+      157,
+      158
+     ]
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "links": [
+      160,
+      161,
+      162
+     ]
+    },
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      166
+     ]
+    }
+   ],
+   "title": "动作集 LoRA（认 <lora:…>）",
+   "properties": {
+    "Node name for S&R": "WWYActionLora",
+    "aux_id": "wangjue520/comfyui-wwy-action-sets"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 101,
+   "type": "ZhPromptTranslate",
+   "pos": [
+    -440,
+    150
+   ],
+   "size": [
+    380,
+    130
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": 166,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "英文提示词",
+     "type": "STRING",
+     "links": [
+      167
+     ]
+    }
+   ],
+   "title": "翻译（角色 / 动作里有中文时）",
+   "properties": {
+    "Node name for S&R": "ZhPromptTranslate"
+   },
+   "widgets_values": [
+    "",
+    "跟随设置"
+   ]
+  },
+  {
+   "id": 102,
+   "type": "Note",
+   "pos": [
+    -440,
+    340
+   ],
+   "size": [
+    380,
+    500
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "说明",
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "【随机动作集】每个角色随机抽几套动作，一条一张，自动跑完。\n1. 「角色txt」「动作集文件夹」换成你自己的完整路径（现在填的是插件自带的示例）。\n2. 点「🔍 看看这一批有多少张」，数字对了再点「▶ 从头跑整批」。\n● 角色 txt：角色之间空一行，第一个标签当文件夹名。\n  动作集：一个 txt 是一套，条与条之间空一行。\n● 质量词、画风词写在 ② 的正面提示词里，会接到每一条的前面（可以改成后面 / 不用）。\n● 只想试一张：填「第几张」，直接点运行。\n● 种子在 ③ 里：-1 = 每张随机。\n● 停了、出错了、网页关了：点「↻ 接着跑」，从「第几张」继续。\n● 整批跑的时候网页要开着，别切到别的工作流标签页（会停下来等你）。\n● 图存在 output\\随机动作集\\角色_动作集\\，里面有 prompts.txt。\n● 不用的时候在功能开关里关掉，就是原来的全家桶（② 里要自己写上画面内容）。\n按数字键 2 跳到这里，按 1 回到主操作区。"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 103,
+   "type": "Bookmark (rgthree)",
+   "pos": [
+    -980,
+    -150
+   ],
+   "size": [
+    380,
+    62
+   ],
+   "flags": {},
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "🔖 按数字键 2 到随机动作集",
+   "properties": {
+    "Node name for S&R": "Bookmark (rgthree)",
+    "cnr_id": "rgthree-comfy"
+   },
+   "widgets_values": [
+    "2",
+    0.8
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   5,
+   0,
+   7,
+   1,
+   "CLIP"
+  ],
+  [
+   2,
+   4,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   8,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   7,
+   16,
+   0,
+   17,
+   4,
+   "INT"
+  ],
+  [
+   8,
+   14,
+   0,
+   17,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   11,
+   0,
+   17,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   18,
+   0,
+   17,
+   3,
+   "LATENT"
+  ],
+  [
+   11,
+   19,
+   0,
+   17,
+   9,
+   "FLOAT"
+  ],
+  [
+   12,
+   17,
+   0,
+   21,
+   0,
+   "LATENT"
+  ],
+  [
+   13,
+   6,
+   0,
+   21,
+   1,
+   "VAE"
+  ],
+  [
+   14,
+   21,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   15,
+   9,
+   0,
+   25,
+   0,
+   "INT"
+  ],
+  [
+   16,
+   24,
+   0,
+   25,
+   1,
+   "INT"
+  ],
+  [
+   17,
+   25,
+   0,
+   17,
+   5,
+   "INT"
+  ],
+  [
+   18,
+   9,
+   2,
+   26,
+   0,
+   "FLOAT"
+  ],
+  [
+   19,
+   24,
+   2,
+   26,
+   1,
+   "FLOAT"
+  ],
+  [
+   20,
+   26,
+   0,
+   17,
+   6,
+   "FLOAT"
+  ],
+  [
+   21,
+   9,
+   3,
+   27,
+   0,
+   "COMBO"
+  ],
+  [
+   22,
+   24,
+   3,
+   27,
+   1,
+   "COMBO"
+  ],
+  [
+   23,
+   27,
+   0,
+   17,
+   7,
+   "COMBO"
+  ],
+  [
+   24,
+   9,
+   4,
+   28,
+   0,
+   "COMBO"
+  ],
+  [
+   25,
+   24,
+   4,
+   28,
+   1,
+   "COMBO"
+  ],
+  [
+   26,
+   28,
+   0,
+   17,
+   8,
+   "COMBO"
+  ],
+  [
+   27,
+   9,
+   1,
+   29,
+   0,
+   "INT"
+  ],
+  [
+   28,
+   24,
+   1,
+   29,
+   1,
+   "INT"
+  ],
+  [
+   29,
+   13,
+   0,
+   32,
+   0,
+   "STRING"
+  ],
+  [
+   30,
+   32,
+   0,
+   14,
+   1,
+   "STRING"
+  ],
+  [
+   31,
+   32,
+   0,
+   12,
+   0,
+   "STRING"
+  ],
+  [
+   32,
+   34,
+   0,
+   36,
+   0,
+   "IMAGE"
+  ],
+  [
+   33,
+   36,
+   0,
+   37,
+   0,
+   "STRING"
+  ],
+  [
+   34,
+   37,
+   0,
+   38,
+   0,
+   "STRING"
+  ],
+  [
+   35,
+   37,
+   0,
+   13,
+   1,
+   "STRING"
+  ],
+  [
+   36,
+   34,
+   0,
+   39,
+   0,
+   "IMAGE"
+  ],
+  [
+   37,
+   37,
+   0,
+   39,
+   1,
+   "STRING"
+  ],
+  [
+   38,
+   39,
+   0,
+   40,
+   0,
+   "STRING"
+  ],
+  [
+   39,
+   39,
+   0,
+   13,
+   2,
+   "STRING"
+  ],
+  [
+   40,
+   41,
+   0,
+   42,
+   0,
+   "IMAGE"
+  ],
+  [
+   41,
+   42,
+   0,
+   47,
+   0,
+   "IMAGE"
+  ],
+  [
+   42,
+   47,
+   0,
+   44,
+   2,
+   "IMAGE"
+  ],
+  [
+   43,
+   47,
+   0,
+   45,
+   0,
+   "IMAGE"
+  ],
+  [
+   44,
+   43,
+   0,
+   44,
+   1,
+   "MODEL_PATCH"
+  ],
+  [
+   46,
+   44,
+   0,
+   17,
+   0,
+   "MODEL"
+  ],
+  [
+   47,
+   6,
+   0,
+   48,
+   0,
+   "VAE"
+  ],
+  [
+   48,
+   48,
+   3,
+   50,
+   0,
+   "IMAGE"
+  ],
+  [
+   49,
+   21,
+   0,
+   50,
+   1,
+   "IMAGE"
+  ],
+  [
+   50,
+   48,
+   1,
+   50,
+   2,
+   "MASK"
+  ],
+  [
+   51,
+   48,
+   3,
+   52,
+   0,
+   "IMAGE"
+  ],
+  [
+   52,
+   50,
+   0,
+   52,
+   1,
+   "IMAGE"
+  ],
+  [
+   53,
+   48,
+   2,
+   18,
+   0,
+   "LATENT"
+  ],
+  [
+   54,
+   49,
+   0,
+   19,
+   0,
+   "FLOAT"
+  ],
+  [
+   55,
+   50,
+   0,
+   23,
+   0,
+   "IMAGE"
+  ],
+  [
+   56,
+   21,
+   0,
+   23,
+   1,
+   "IMAGE"
+  ],
+  [
+   57,
+   13,
+   0,
+   56,
+   0,
+   "STRING"
+  ],
+  [
+   58,
+   56,
+   0,
+   57,
+   1,
+   "STRING"
+  ],
+  [
+   59,
+   56,
+   0,
+   59,
+   0,
+   "STRING"
+  ],
+  [
+   60,
+   54,
+   0,
+   57,
+   0,
+   "CLIP"
+  ],
+  [
+   61,
+   54,
+   0,
+   58,
+   0,
+   "CLIP"
+  ],
+  [
+   62,
+   53,
+   0,
+   60,
+   0,
+   "MODEL"
+  ],
+  [
+   63,
+   57,
+   0,
+   60,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   64,
+   58,
+   0,
+   60,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   65,
+   15,
+   0,
+   60,
+   3,
+   "LATENT"
+  ],
+  [
+   66,
+   60,
+   0,
+   61,
+   0,
+   "LATENT"
+  ],
+  [
+   67,
+   6,
+   0,
+   61,
+   1,
+   "VAE"
+  ],
+  [
+   68,
+   61,
+   0,
+   62,
+   0,
+   "IMAGE"
+  ],
+  [
+   69,
+   6,
+   0,
+   62,
+   1,
+   "VAE"
+  ],
+  [
+   70,
+   61,
+   0,
+   64,
+   0,
+   "IMAGE"
+  ],
+  [
+   71,
+   21,
+   0,
+   64,
+   1,
+   "IMAGE"
+  ],
+  [
+   72,
+   62,
+   0,
+   18,
+   1,
+   "LATENT"
+  ],
+  [
+   73,
+   15,
+   0,
+   18,
+   2,
+   "LATENT"
+  ],
+  [
+   74,
+   63,
+   0,
+   19,
+   1,
+   "FLOAT"
+  ],
+  [
+   75,
+   22,
+   0,
+   19,
+   2,
+   "FLOAT"
+  ],
+  [
+   76,
+   65,
+   0,
+   66,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   77,
+   23,
+   0,
+   66,
+   1,
+   "IMAGE"
+  ],
+  [
+   78,
+   66,
+   0,
+   67,
+   0,
+   "IMAGE"
+  ],
+  [
+   79,
+   67,
+   0,
+   68,
+   0,
+   "IMAGE"
+  ],
+  [
+   80,
+   6,
+   0,
+   68,
+   1,
+   "VAE"
+  ],
+  [
+   81,
+   68,
+   0,
+   69,
+   3,
+   "LATENT"
+  ],
+  [
+   82,
+   69,
+   0,
+   70,
+   0,
+   "LATENT"
+  ],
+  [
+   83,
+   6,
+   0,
+   70,
+   1,
+   "VAE"
+  ],
+  [
+   84,
+   23,
+   0,
+   71,
+   0,
+   "IMAGE"
+  ],
+  [
+   85,
+   70,
+   0,
+   71,
+   1,
+   "IMAGE"
+  ],
+  [
+   86,
+   70,
+   0,
+   72,
+   0,
+   "IMAGE"
+  ],
+  [
+   87,
+   23,
+   0,
+   72,
+   1,
+   "IMAGE"
+  ],
+  [
+   88,
+   73,
+   0,
+   74,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   89,
+   72,
+   0,
+   74,
+   1,
+   "IMAGE"
+  ],
+  [
+   90,
+   74,
+   0,
+   75,
+   0,
+   "IMAGE"
+  ],
+  [
+   91,
+   75,
+   0,
+   76,
+   0,
+   "IMAGE"
+  ],
+  [
+   92,
+   6,
+   0,
+   76,
+   1,
+   "VAE"
+  ],
+  [
+   93,
+   76,
+   0,
+   77,
+   3,
+   "LATENT"
+  ],
+  [
+   94,
+   77,
+   0,
+   78,
+   0,
+   "LATENT"
+  ],
+  [
+   95,
+   6,
+   0,
+   78,
+   1,
+   "VAE"
+  ],
+  [
+   96,
+   72,
+   0,
+   79,
+   0,
+   "IMAGE"
+  ],
+  [
+   97,
+   78,
+   0,
+   79,
+   1,
+   "IMAGE"
+  ],
+  [
+   98,
+   78,
+   0,
+   80,
+   0,
+   "IMAGE"
+  ],
+  [
+   99,
+   70,
+   0,
+   80,
+   1,
+   "IMAGE"
+  ],
+  [
+   100,
+   23,
+   0,
+   80,
+   2,
+   "IMAGE"
+  ],
+  [
+   101,
+   26,
+   0,
+   69,
+   6,
+   "FLOAT"
+  ],
+  [
+   102,
+   29,
+   0,
+   69,
+   5,
+   "INT"
+  ],
+  [
+   104,
+   14,
+   0,
+   69,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   105,
+   11,
+   0,
+   69,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   106,
+   26,
+   0,
+   77,
+   6,
+   "FLOAT"
+  ],
+  [
+   107,
+   29,
+   0,
+   77,
+   5,
+   "INT"
+  ],
+  [
+   109,
+   14,
+   0,
+   77,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   110,
+   11,
+   0,
+   77,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   111,
+   80,
+   0,
+   83,
+   0,
+   "IMAGE"
+  ],
+  [
+   113,
+   14,
+   0,
+   83,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   114,
+   11,
+   0,
+   83,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   115,
+   6,
+   0,
+   83,
+   4,
+   "VAE"
+  ],
+  [
+   116,
+   81,
+   0,
+   83,
+   5,
+   "UPSCALE_MODEL"
+  ],
+  [
+   117,
+   26,
+   0,
+   83,
+   6,
+   "FLOAT"
+  ],
+  [
+   118,
+   80,
+   0,
+   84,
+   0,
+   "IMAGE"
+  ],
+  [
+   119,
+   83,
+   0,
+   84,
+   1,
+   "IMAGE"
+  ],
+  [
+   120,
+   83,
+   0,
+   85,
+   0,
+   "IMAGE"
+  ],
+  [
+   121,
+   80,
+   0,
+   85,
+   1,
+   "IMAGE"
+  ],
+  [
+   122,
+   86,
+   0,
+   87,
+   0,
+   "BBOX_DETECTOR"
+  ],
+  [
+   123,
+   86,
+   1,
+   87,
+   3,
+   "SEGM_DETECTOR"
+  ],
+  [
+   124,
+   85,
+   0,
+   87,
+   1,
+   "IMAGE"
+  ],
+  [
+   125,
+   87,
+   0,
+   88,
+   0,
+   "SEGS"
+  ],
+  [
+   126,
+   85,
+   0,
+   89,
+   0,
+   "IMAGE"
+  ],
+  [
+   127,
+   88,
+   0,
+   89,
+   1,
+   "SEGS"
+  ],
+  [
+   128,
+   85,
+   0,
+   90,
+   0,
+   "IMAGE"
+  ],
+  [
+   129,
+   89,
+   0,
+   90,
+   1,
+   "IMAGE"
+  ],
+  [
+   130,
+   91,
+   0,
+   92,
+   0,
+   "BBOX_DETECTOR"
+  ],
+  [
+   131,
+   91,
+   1,
+   92,
+   3,
+   "SEGM_DETECTOR"
+  ],
+  [
+   132,
+   89,
+   0,
+   92,
+   1,
+   "IMAGE"
+  ],
+  [
+   133,
+   92,
+   0,
+   93,
+   0,
+   "SEGS"
+  ],
+  [
+   134,
+   89,
+   0,
+   94,
+   0,
+   "IMAGE"
+  ],
+  [
+   135,
+   93,
+   0,
+   94,
+   1,
+   "SEGS"
+  ],
+  [
+   136,
+   89,
+   0,
+   95,
+   0,
+   "IMAGE"
+  ],
+  [
+   137,
+   94,
+   0,
+   95,
+   1,
+   "IMAGE"
+  ],
+  [
+   140,
+   6,
+   0,
+   97,
+   2,
+   "VAE"
+  ],
+  [
+   141,
+   14,
+   0,
+   97,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   142,
+   11,
+   0,
+   97,
+   4,
+   "CONDITIONING"
+  ],
+  [
+   143,
+   96,
+   0,
+   87,
+   2,
+   "SAM_MODEL"
+  ],
+  [
+   144,
+   97,
+   0,
+   89,
+   2,
+   "BASIC_PIPE"
+  ],
+  [
+   145,
+   26,
+   0,
+   89,
+   11,
+   "FLOAT"
+  ],
+  [
+   146,
+   29,
+   0,
+   89,
+   10,
+   "INT"
+  ],
+  [
+   147,
+   96,
+   0,
+   92,
+   2,
+   "SAM_MODEL"
+  ],
+  [
+   148,
+   97,
+   0,
+   94,
+   2,
+   "BASIC_PIPE"
+  ],
+  [
+   149,
+   26,
+   0,
+   94,
+   11,
+   "FLOAT"
+  ],
+  [
+   150,
+   29,
+   0,
+   94,
+   10,
+   "INT"
+  ],
+  [
+   151,
+   94,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   152,
+   23,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   153,
+   94,
+   0,
+   31,
+   1,
+   "IMAGE"
+  ],
+  [
+   154,
+   100,
+   0,
+   44,
+   0,
+   "MODEL"
+  ],
+  [
+   155,
+   100,
+   0,
+   69,
+   0,
+   "MODEL"
+  ],
+  [
+   156,
+   100,
+   0,
+   77,
+   0,
+   "MODEL"
+  ],
+  [
+   157,
+   100,
+   0,
+   83,
+   1,
+   "MODEL"
+  ],
+  [
+   158,
+   100,
+   0,
+   97,
+   0,
+   "MODEL"
+  ],
+  [
+   159,
+   7,
+   0,
+   100,
+   0,
+   "MODEL"
+  ],
+  [
+   160,
+   100,
+   1,
+   14,
+   0,
+   "CLIP"
+  ],
+  [
+   161,
+   100,
+   1,
+   11,
+   0,
+   "CLIP"
+  ],
+  [
+   162,
+   100,
+   1,
+   97,
+   1,
+   "CLIP"
+  ],
+  [
+   163,
+   7,
+   1,
+   100,
+   1,
+   "CLIP"
+  ],
+  [
+   164,
+   10,
+   0,
+   99,
+   0,
+   "STRING"
+  ],
+  [
+   165,
+   99,
+   0,
+   100,
+   2,
+   "STRING"
+  ],
+  [
+   166,
+   100,
+   2,
+   101,
+   0,
+   "STRING"
+  ],
+  [
+   167,
+   101,
+   0,
+   13,
+   0,
+   "STRING"
+  ],
+  [
+   168,
+   99,
+   1,
+   30,
+   1,
+   "WWY_ACTION"
+  ],
+  [
+   169,
+   32,
+   0,
+   30,
+   2,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "功能开关（点一下开 / 关）",
+   "bounding": [
+    -20,
+    -46,
+    420,
+    1076
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "① 模型加载（常开）",
+   "bounding": [
+    420,
+    -46,
+    380,
+    726
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "【可选】加速（快好几倍）",
+   "bounding": [
+    420,
+    730,
+    380,
+    380
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "② 提示词（常开）",
+   "bounding": [
+    820,
+    -46,
+    840,
+    906
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "③ 基础采样（常开）",
+   "bounding": [
+    1700,
+    -46,
+    1040,
+    1022
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "⑥ 结果（常开）",
+   "bounding": [
+    2760,
+    -46,
+    1060,
+    926
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 7,
+   "title": "【可选】AI 优化提示词",
+   "bounding": [
+    4240,
+    -46,
+    500,
+    806
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 8,
+   "title": "【可选】反推 ① 参考图（用反推必开）",
+   "bounding": [
+    4760,
+    -46,
+    370,
+    806
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 9,
+   "title": "【可选】反推 ② WD14 标签",
+   "bounding": [
+    5150,
+    -46,
+    720,
+    706
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 10,
+   "title": "【可选】反推 ③ 自然语言",
+   "bounding": [
+    5890,
+    -46,
+    780,
+    506
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 11,
+   "title": "【可选】ControlNet（照着参考图画）",
+   "bounding": [
+    4240,
+    834,
+    1170,
+    886
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 12,
+   "title": "【可选】CN 反相（线稿类要开）",
+   "bounding": [
+    5430,
+    834,
+    420,
+    92
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 13,
+   "title": "【可选】局部重绘（只改涂过的地方）",
+   "bounding": [
+    5890,
+    834,
+    1240,
+    706
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 14,
+   "title": "【可选】Krea2 构图 → Anima 重画",
+   "bounding": [
+    4240,
+    1894,
+    2190,
+    826
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 15,
+   "title": "【可选】放大1（×1.3，日常开这个）",
+   "bounding": [
+    -20,
+    1154,
+    700,
+    1026
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 16,
+   "title": "【可选】放大2（再 ×1.3，合计约 1.7 倍）",
+   "bounding": [
+    720,
+    1154,
+    700,
+    1026
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 17,
+   "title": "【可选】分块放大（再 ×2，出大图用）",
+   "bounding": [
+    1460,
+    1154,
+    700,
+    1306
+   ],
+   "color": "#b58b2a",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 18,
+   "title": "【可选】修脸",
+   "bounding": [
+    2200,
+    1154,
+    770,
+    1566
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 19,
+   "title": "【可选】修手",
+   "bounding": [
+    2970,
+    1154,
+    770,
+    1566
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 20,
+   "title": "修脸修手公共（两个都关时不会运行）",
+   "bounding": [
+    3760,
+    1154,
+    340,
+    312
+   ],
+   "color": "#444",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 21,
+   "title": "【可选】随机动作集（角色 × 动作集批量）",
+   "bounding": [
+    -980,
+    -46,
+    940,
+    906
+   ],
+   "color": "#88A",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    1010,
+    180
+   ]
+  }
+ },
+ "version": 0.4
+}

@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-wwy-action-sets"
+description = "随机动作集：角色 txt × 随机抽的动作集 txt，一条一张自动跑完，按「角色_动作集」分文件夹保存；认提示词里的 <lora:名字:强度>。"
+version = "1.0.0"
+license = { file = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/wangjue520/comfyui-wwy-action-sets"
+
+[tool.comfy]
+PublisherId = "wangjue520"
+DisplayName = "WWY 随机动作集 (comfyui-wwy-action-sets)"
+Icon = ""
