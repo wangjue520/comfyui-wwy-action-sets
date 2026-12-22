@@ -31,7 +31,7 @@ DEFAULT_CHAR = r"示例\角色.txt"          # 相对路径从本插件的文件
 DEFAULT_ACTIONS = r"示例\动作集"
 POSITIONS = ["最前面", "最后面", "不用"]
 PLAN_KEYS = ("角色txt", "动作集文件夹", "每个角色抽几套", "排除动作集", "抽取种子")
-LORA_RE = re.compile(r"<lora:([^:>]+)(?::([-+0-9.]+))?[^>]*>", re.I)
+LORA_RE = re.compile(r"<lora:([^>]+)>", re.I)
 
 
 # ---------------------------------------------------------------- 读 txt、排任务
@@ -117,23 +117,66 @@ def get_plan(d):
 
 
 # ---------------------------------------------------------------- <lora:名字:强度>
+_ALIAS = {}     # 完整路径 → (修改时间, 别名)
+
+
+def lora_alias(path):
+    """训练时写进文件的名字（ss_output_name）。WebUI 默认点卡片插入的就是它，可能和文件名不一样"""
+    try:
+        mtime = os.path.getmtime(path)
+        if _ALIAS.get(path, (None,))[0] != mtime:
+            alias = ""
+            if path.lower().endswith(".safetensors"):
+                with open(path, "rb") as f:
+                    size = int.from_bytes(f.read(8), "little")
+                    if size < 100_000_000:
+                        alias = (json.loads(f.read(size)).get("__metadata__") or {}).get("ss_output_name") or ""
+            _ALIAS[path] = (mtime, alias.strip().lower())
+        return _ALIAS[path][1]
+    except (OSError, ValueError):
+        return ""
+
+
 def find_lora(name):
+    """返回（loras 里的相对路径, 找不到的原因）。先认路径，再认文件名，最后认文件里的别名"""
     name = name.strip().replace("\\", "/").lower()
-    for f in folder_paths.get_filename_list("loras"):
-        p = f.replace("\\", "/").lower()
-        if name in (p, os.path.splitext(p)[0], os.path.basename(p), os.path.splitext(os.path.basename(p))[0]):
-            return f
-    return None
+    files = [(f, f.replace("\\", "/").lower()) for f in folder_paths.get_filename_list("loras")]
+    for f, p in files:
+        if name in (p, os.path.splitext(p)[0]):
+            return f, ""
+    for f, p in files:
+        if name in (os.path.basename(p), os.path.splitext(os.path.basename(p))[0]):
+            return f, ""
+    hit = [f for f, _ in files if lora_alias(folder_paths.get_full_path("loras", f) or "") == name]
+    if len(hit) == 1:
+        return hit[0], ""
+    return None, f"有 {len(hit)} 个文件都叫这个别名，请改写文件名" if hit else "找不到"
+
+
+def parse_lora(body):
+    """名字[:强度[:模型强度]]，也认 te= / unet=，和 WebUI 一样。返回（名字, 文本编码器强度, 模型强度）"""
+    pos, named = [], {}
+    for x in body.split(":"):
+        k, eq, v = x.partition("=")
+        if eq and pos:
+            named[k.strip().lower()] = v
+        else:
+            pos.append(x)
+
+    def num(v, default):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return default
+
+    te = num(named.get("te"), num(pos[1] if len(pos) > 1 else None, 1.0))
+    unet = num(named.get("unet"), num(pos[2] if len(pos) > 2 else None, te))
+    return pos[0].strip(), te, unet
 
 
 def strip_loras(text):
-    """拿掉 <lora:…>，返回（干净的提示词, [(名字, 强度)]）"""
-    found = []
-    for m in LORA_RE.finditer(text or ""):
-        try:
-            found.append((m.group(1), float(m.group(2) or 1)))
-        except ValueError:
-            found.append((m.group(1), 1.0))
+    """拿掉 <lora:…>，返回（干净的提示词, [(名字, 文本编码器强度, 模型强度)]）"""
+    found = [parse_lora(m.group(1)) for m in LORA_RE.finditer(text or "")]
     if not found:
         return text, found
     parts = [p.strip() for p in LORA_RE.sub("", text).split(",")]
@@ -208,23 +251,36 @@ class WWYActionLora:
     RETURN_NAMES = ("model", "clip", "提示词")
     FUNCTION = "run"
     CATEGORY = CATEGORY
-    DESCRIPTION = "把提示词里的 <lora:名字:强度> 挂到模型上，再从提示词里拿掉。没写就原样通过。"
+    DESCRIPTION = ("和 WebUI 一样，用提示词里的 <lora:名字:强度> 挂 LoRA，再把它从提示词里拿掉。名字可以是文件名、"
+                   "带文件夹的路径，或训练时写进文件的别名。没写就原样通过。在提示词框里打 < 会弹出 LoRA 列表。")
+
+    @classmethod
+    def IS_CHANGED(cls, **kw):
+        # LoRA 文件夹变了要重新找一遍（刚才没找到的，可能已经放进去了）
+        return hashlib.md5("|".join(folder_paths.get_filename_list("loras")).encode("utf-8")).hexdigest()
 
     def run(self, model, clip, 提示词):
         text, loras = strip_loras(提示词)
-        used = {}
-        for name, strength in loras:
-            f = find_lora(name)
+        used, ok, missing = {}, [], []
+        for name, te, unet in loras:
+            f, why = find_lora(name)
             if not f:
-                print(f"[随机动作集] 找不到 LoRA：{name}，跳过", flush=True)
+                missing.append(f"{name}（{why}）")
                 continue
-            if strength == 0:
+            if te == 0 and unet == 0:
                 continue
             path = folder_paths.get_full_path_or_raise("loras", f)
-            used[path] = self.cache.get(path) or comfy.utils.load_torch_file(path, safe_load=True)
-            model, clip = comfy.sd.load_lora_for_models(model, clip, used[path], strength, strength)
+            if path not in used:
+                used[path] = self.cache.get(path) or comfy.utils.load_torch_file(path, safe_load=True)
+            model, clip = comfy.sd.load_lora_for_models(model, clip, used[path], unet, te)
+            ok.append(f"{os.path.splitext(os.path.basename(f))[0]} {unet:g}" + ("" if te == unet else f"（文本 {te:g}）"))
         self.cache = used       # 只留这一张用到的，换角色时旧的就放掉
-        return (model, clip, text)
+        if loras:
+            print(f"[提示词 LoRA] 挂上：{'、'.join(ok) or '无'}" + (f"；没挂上：{'、'.join(missing)}" if missing else ""), flush=True)
+        status = "、".join(ok) or "无"
+        if missing:
+            status += "；没挂上：" + "、".join(missing)
+        return {"ui": {"wwy_loras": [status], "wwy_missing": missing}, "result": (model, clip, text)}
 
 
 class WWYActionSave:
@@ -333,12 +389,12 @@ def _register_routes():
                 plan = get_plan(d)
         except Exception as e:      # noqa: BLE001  路径没填对之类，原话交给网页显示
             return web.json_response({"error": str(e)})
-        names = {n for it in plan for n, _ in strip_loras(it["char"] + "," + it["action"])[1]}
+        names = {x[0] for it in plan for x in strip_loras(it["char"] + "," + it["action"])[1]}
         return web.json_response({
             "total": len(plan),
             "folders": len({(it["char"], it["set_file"]) for it in plan}),
             "items": [[it["char_name"], it["set"], it["act"], it["acts"]] for it in plan],
-            "missing_loras": sorted(n for n in names if not find_lora(n)),
+            "missing_loras": sorted(n for n in names if not find_lora(n)[0]),
         })
 
     @PromptServer.instance.routes.post("/wwy_action_sets/release")
@@ -352,7 +408,7 @@ _register_routes()
 NODE_CLASS_MAPPINGS = {"WWYActionSets": WWYActionSets, "WWYActionLora": WWYActionLora, "WWYActionSave": WWYActionSave}
 NODE_DISPLAY_NAME_MAPPINGS = {
     "WWYActionSets": "随机动作集（角色 × 动作集批量）",
-    "WWYActionLora": "动作集 LoRA（认提示词里的 <lora:…>）",
+    "WWYActionLora": "提示词 LoRA（认 <lora:名字:强度>，和 WebUI 一样）",
     "WWYActionSave": "保存图像（按 角色_动作集 分文件夹）",
 }
 WEB_DIRECTORY = "./web"
